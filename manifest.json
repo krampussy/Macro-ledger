@@ -1,0 +1,20 @@
+{
+  "name": "Macro Ledger",
+  "short_name": "Macro Ledger",
+  "description": "Track calories, protein, sodium, BMR, and daily calorie status.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f8",
+  "theme_color": "#266f63",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

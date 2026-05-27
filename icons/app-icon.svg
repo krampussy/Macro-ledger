@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Macro Ledger icon</title>
+  <desc id="desc">A green app icon with a white nutrition ledger mark.</desc>
+  <rect width="512" height="512" rx="108" fill="#266f63"/>
+  <path fill="#ffffff" d="M138 132h236c18 0 32 14 32 32v184c0 18-14 32-32 32H138c-18 0-32-14-32-32V164c0-18 14-32 32-32Zm16 58c0 10 8 18 18 18h168c10 0 18-8 18-18s-8-18-18-18H172c-10 0-18 8-18 18Zm0 66c0 10 8 18 18 18h92c10 0 18-8 18-18s-8-18-18-18h-92c-10 0-18 8-18 18Zm0 66c0 10 8 18 18 18h132c10 0 18-8 18-18s-8-18-18-18H172c-10 0-18 8-18 18Z"/>
+  <circle cx="358" cy="266" r="54" fill="#dcecff"/>
+  <path fill="#1f73d1" d="M358 222c10 0 18 8 18 18v18h18c10 0 18 8 18 18s-8 18-18 18h-18v18c0 10-8 18-18 18s-18-8-18-18v-18h-18c-10 0-18-8-18-18s8-18 18-18h18v-18c0-10 8-18 18-18Z"/>
+</svg>

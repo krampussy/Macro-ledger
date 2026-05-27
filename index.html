@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calories, Protein & Sodium Tracker</title>
+    <meta name="theme-color" content="#266f63">
+    <meta name="description" content="A private calorie, protein, sodium, and BMR tracker.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Macro Ledger">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/app-icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Macro Ledger</p>
+          <h1>Calories, Protein & Sodium</h1>
+        </div>
+        <nav class="view-tabs" aria-label="Views">
+          <button class="tab-button is-active" type="button" data-view="day">Day</button>
+          <button class="tab-button" type="button" data-view="month">Month</button>
+          <button class="tab-button" type="button" data-view="year">Year</button>
+        </nav>
+      </header>
+
+      <main class="main-layout">
+        <aside class="panel profile-panel" aria-label="Profile and BMR">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Profile</p>
+              <h2>Estimated BMR</h2>
+            </div>
+            <strong id="bmrBadge" class="bmr-badge">0 kcal</strong>
+          </div>
+
+          <form id="profileForm" class="form-grid">
+            <div class="segmented-control" aria-label="Unit system">
+              <button type="button" class="segment is-active" data-units="imperial">US</button>
+              <button type="button" class="segment" data-units="metric">Metric</button>
+            </div>
+
+            <label>
+              Sex
+              <select id="sexInput">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="unspecified">Unspecified</option>
+              </select>
+            </label>
+
+            <label>
+              Age
+              <input id="ageInput" type="number" min="12" max="110" step="1">
+            </label>
+
+            <div id="imperialFields" class="unit-fields">
+              <label>
+                Height ft
+                <input id="heightFeetInput" type="number" min="3" max="8" step="1">
+              </label>
+              <label>
+                Height in
+                <input id="heightInchesInput" type="number" min="0" max="11" step="1">
+              </label>
+              <label class="span-2">
+                Weight lb
+                <input id="weightPoundsInput" type="number" min="60" max="700" step="0.1">
+              </label>
+            </div>
+
+            <div id="metricFields" class="unit-fields is-hidden">
+              <label>
+                Height cm
+                <input id="heightCmInput" type="number" min="90" max="240" step="0.1">
+              </label>
+              <label>
+                Weight kg
+                <input id="weightKgInput" type="number" min="25" max="320" step="0.1">
+              </label>
+            </div>
+          </form>
+
+          <dl class="profile-facts">
+            <div>
+              <dt>Formula</dt>
+              <dd>Mifflin-St Jeor</dd>
+            </div>
+            <div>
+              <dt>At BMR band</dt>
+              <dd>+/- 5%</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section class="workspace">
+          <section id="summaryStrip" class="summary-strip" aria-label="Selected day summary"></section>
+
+          <section class="view-panel" data-view-panel="day">
+            <div class="day-toolbar">
+              <div class="date-controls">
+                <button id="previousDayButton" class="icon-button" type="button" aria-label="Previous day">&lt;</button>
+                <label class="date-picker-label">
+                  Day
+                  <input id="datePicker" type="date">
+                </label>
+                <button id="nextDayButton" class="icon-button" type="button" aria-label="Next day">&gt;</button>
+                <button id="todayButton" class="small-button" type="button">Today</button>
+              </div>
+              <div id="dayStatusPill" class="status-pill status-empty">No log</div>
+            </div>
+
+            <div class="day-grid">
+              <section class="panel meal-entry-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Lookup</p>
+                    <h2>Add From Source</h2>
+                  </div>
+                </div>
+
+                <form id="foodSearchForm" class="lookup-form">
+                  <label class="search-field">
+                    Food
+                    <input id="foodSearchInput" type="search" autocomplete="off" placeholder="chicken breast, rice, yogurt">
+                  </label>
+                  <label>
+                    Servings
+                    <input id="servingMultiplierInput" type="number" min="0.1" max="20" step="0.1" value="1">
+                  </label>
+                  <button class="primary-button" type="submit">Search</button>
+                </form>
+
+                <div id="lookupStatus" class="lookup-status" aria-live="polite"></div>
+                <div id="foodResults" class="results-list" aria-label="Food search results"></div>
+              </section>
+
+              <section class="panel manual-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Manual</p>
+                    <h2>Add Known Meal</h2>
+                  </div>
+                </div>
+
+                <form id="manualMealForm" class="manual-form">
+                  <label>
+                    Meal
+                    <input id="manualMealName" type="text" placeholder="Dinner, smoothie, snack">
+                  </label>
+                  <label>
+                    Calories
+                    <input id="manualCalories" type="number" min="0" max="10000" step="1" required>
+                  </label>
+                  <label>
+                    Protein g
+                    <input id="manualProtein" type="number" min="0" max="500" step="0.1" required>
+                  </label>
+                  <label>
+                    Sodium mg
+                    <input id="manualSodium" type="number" min="0" max="20000" step="1" required>
+                  </label>
+                  <button class="primary-button" type="submit">Add meal</button>
+                </form>
+              </section>
+
+              <section class="panel meal-list-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">Meals</p>
+                    <h2 id="mealListTitle">Selected Day</h2>
+                  </div>
+                </div>
+                <div id="mealList" class="meal-list"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel is-hidden" data-view-panel="month">
+            <div class="calendar-toolbar">
+              <button id="previousMonthButton" class="icon-button" type="button" aria-label="Previous month">&lt;</button>
+              <div class="calendar-title-block">
+                <h2 id="monthTitle">Month</h2>
+                <button id="monthTodayButton" class="small-button" type="button">Today</button>
+              </div>
+              <button id="nextMonthButton" class="icon-button" type="button" aria-label="Next month">&gt;</button>
+            </div>
+            <div class="legend" aria-label="Calendar status legend">
+              <span><i class="legend-dot status-under"></i>Under</span>
+              <span><i class="legend-dot status-border"></i>At BMR</span>
+              <span><i class="legend-dot status-over"></i>Over</span>
+              <span><i class="legend-dot status-empty"></i>No log</span>
+              <span><i class="legend-dot time-today"></i>Today</span>
+              <span><i class="legend-dot time-past"></i>Past</span>
+            </div>
+            <div id="monthStats" class="month-stats"></div>
+            <div id="monthCalendar" class="month-calendar" aria-label="Month calendar"></div>
+          </section>
+
+          <section class="view-panel is-hidden" data-view-panel="year">
+            <div class="calendar-toolbar">
+              <button id="previousYearButton" class="icon-button" type="button" aria-label="Previous year">&lt;</button>
+              <div class="calendar-title-block">
+                <h2 id="yearTitle">Year</h2>
+                <button id="yearTodayButton" class="small-button" type="button">Today</button>
+              </div>
+              <button id="nextYearButton" class="icon-button" type="button" aria-label="Next year">&gt;</button>
+            </div>
+            <div id="yearStats" class="month-stats"></div>
+            <div id="yearCalendar" class="year-calendar" aria-label="Year calendar"></div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Online lookup: Open Food Facts.</span>
+        <span>Offline lookup: built-in nutrition estimates.</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
